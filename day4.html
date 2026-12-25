@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+    <center>
+        <h2>Add Employee Details</h2>
+        
+        <!-- Form inside a table for neat alignment -->
+        <form id="empForm">
+            <table border="1" cellpadding="8">
+                <tr>
+                    <td><label for="ID">ID:</label></td>
+                    <td><input id="ID" type="text" name="ID"></td>
+                </tr>
+                <tr>
+                    <td><label for="NAME">NAME:</label></td>
+                    <td><input id="NAME" type="text" name="NAME"></td>
+                </tr>
+                <tr>
+                    <td><label for="SALARY">SALARY:</label></td>
+                    <td><input id="SALARY" type="number" name="SALARY"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <button id="addBtn" type="button">Add Data</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <br><br>
+
+        <!-- Table displaying all entered details -->
+        <table border="2" cellpadding="8" id="dataTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>SALARY</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+            </tbody>
+        </table>
+    </center>
+
+    <script>
+        document.getElementById('addBtn').addEventListener('click', function () {
+            const idInput = document.getElementById('ID');
+            const nameInput = document.getElementById('NAME');
+            const salInput = document.getElementById('SALARY');
+
+            const id = idInput.value.trim();
+            const name = nameInput.value.trim();
+            const sal = salInput.value.trim();
+
+            if (!id || !name || !sal) {
+                alert('Please fill in ID, Name, and Salary.');
+                return;
+            }
+
+            const tbody = document.getElementById('tbody');
+            const row = tbody.insertRow();
+
+            row.insertCell(0).textContent = id;
+            row.insertCell(1).textContent = name;
+            row.insertCell(2).textContent = sal;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', function () {
+                row.remove();
+            });
+            row.insertCell(3).appendChild(delBtn);
+
+            idInput.value = '';
+            nameInput.value = '';
+            salInput.value = '';
+        });
+    </script>
+</body>
+</html>
